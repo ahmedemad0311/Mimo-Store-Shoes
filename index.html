@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mimo Store | Ultimate Sneaker Trends</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    background:#0d0d0d;
+    color:#fff;
+    min-height: 100vh;
+}
+
+header{
+    background: rgba(13, 13, 13, 0.95);
+    padding:18px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    border-bottom: 1px solid rgba(255, 71, 87, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#fff;
+    letter-spacing:1px;
+}
+
+.logo span{
+    color:#ff4757;
+    text-shadow: 0 0 10px rgba(255, 71, 87, 0.4);
+}
+
+nav{
+    display:flex;
+    gap:25px;
+    align-items:center;
+}
+
+nav a{
+    color:#aaa;
+    text-decoration:none;
+    transition:.3s;
+    font-weight: 600;
+}
+
+nav a:hover{
+    color:#ff4757;
+}
+
+.hero{
+    height:60vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    background: radial-gradient(circle, rgba(255,71,87,0.08) 0%, transparent 70%);
+}
+
+.hero h1{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+.hero span{
+    color:#ff4757;
+}
+
+.hero p{
+    color:#888;
+    margin-bottom:30px;
+    font-size: 1.1rem;
+    max-width: 600px;
+}
+
+.btn{
+    background:#ff4757;
+    color:white;
+    padding:14px 30px;
+    text-decoration:none;
+    border-radius:10px;
+    font-weight:bold;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+}
+
+.btn:hover{
+    background:#ff6b81;
+    transform: translateY(-2px);
+}
+
+.products{
+    padding:40px 8%;
+}
+
+.products-top{
+    display:flex;
+    gap:15px;
+    margin-bottom:25px;
+    flex-wrap:wrap;
+}
+
+#search{
+    flex:1;
+    padding:14px 18px;
+    background:#181818;
+    border:1px solid #2a2a2a;
+    color:white;
+    border-radius:10px;
+    font-size:16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+#search:focus {
+    border-color: #ff4757;
+    box-shadow: 0 0 10px rgba(255, 71, 87, 0.2);
+}
+
+#addBtn{
+    display:none;
+    padding:14px 25px;
+    background:#ff4757;
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:10px;
+    font-weight: bold;
+}
+
+/* Year Filter Tabs */
+.year-filters {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+}
+
+.year-btn {
+    background: #181818;
+    color: #aaa;
+    border: 1px solid #2a2a2a;
+    padding: 8px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.year-btn.active, .year-btn:hover {
+    background: #ff4757;
+    color: white;
+    border-color: #ff4757;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#161616;
+    border: 1px solid #262626;
+    border-radius:14px;
+    padding: 22px;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 71, 87, 0.4);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.year-badge {
+    display: inline-block;
+    background: rgba(255, 71, 87, 0.15);
+    color: #ff4757;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.card p {
+    color: #999;
+    font-size: 0.9rem;
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
+
+.price{
+    color:#ff4757;
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom: 15px;
+}
+
+.actions{
+    display:flex;
+    gap:10px;
+}
+
+.actions button{
+    flex:1;
+    padding:12px;
+    border:none;
+    cursor:pointer;
+    border-radius:8px;
+    font-weight:bold;
+    transition: 0.2s;
+}
+
+.cartBtn{
+    background:#ff4757;
+    color:white;
+}
+
+.cartBtn:hover {
+    background: #ff6b81;
+}
+
+.deleteBtn{
+    background:#d40000;
+    color:white;
+}
+
+/* Modal نافذة السلة */
+.cart-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(5px);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.cart-content {
+    background: #181818;
+    border: 1px solid rgba(255,71,87,0.3);
+    padding: 30px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 450px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.cart-content h2 {
+    color: #ff4757;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #222;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.remove-cart-item {
+    background: #d40000;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.75rem;
+}
+
+.cart-total {
+    font-size: 1.15rem;
+    font-weight: bold;
+    text-align: center;
+    margin: 20px 0;
+    color: #fff;
+}
+
+.whatsapp-checkout-btn {
+    display: block;
+    width: 100%;
+    background: #25d366;
+    color: white;
+    text-align: center;
+    padding: 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+    margin-bottom: 10px;
+    transition: 0.3s;
+}
+
+.whatsapp-checkout-btn:hover {
+    background: #20ba5a;
+}
+
+.close-cart-btn {
+    display: block;
+    width: 100%;
+    background: #2a2a2a;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* نموذج إضافة منتج للأدمن */
+#productForm{
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:#1c1c1c;
+    border: 1px solid #ff4757;
+    padding:25px;
+    border-radius:14px;
+    width:360px;
+    z-index:9999;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+}
+
+#productForm h2 {
+    margin-bottom: 15px;
+    color: #ff4757;
+    text-align: center;
+}
+
+#productForm input{
+    width:100%;
+    padding:12px;
+    margin-bottom:12px;
+    background:#111;
+    color:white;
+    border:1px solid #333;
+    border-radius:8px;
+}
+
+#productForm button{
+    width:100%;
+    padding:12px;
+    background:#ff4757;
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+footer{
+    margin-top:60px;
+    padding:25px;
+    text-align:center;
+    background:#080808;
+    color:#666;
+    border-top: 1px solid #1a1a1a;
+    font-size: 0.9rem;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">MIMO <span>STORE</span> (Shoes)</div>
+<nav>
+<a href="#">الرئيسية</a>
+<a href="#shop">المتجر</a>
+<a href="#" onclick="openCart()">
+🛒 السلة (<span id="cartCount">0</span>)
+</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Mimo <span>Sneakers</span> Hub</h1>
+<p>أرشيف وتريندات السنيكرز الرسمية من 2020 إلى 2026 بإطلالات الـ Old Money والـ Streetwear</p>
+<a href="#shop" class="btn">استعرض المجموعات</a>
+</section>
+
+<section class="products" id="shop">
+<div class="products-top">
+    <input type="text" id="search" placeholder="ابحث باسم الكوتش أو الموديل...">
+    <button id="addBtn">+ إضافة كوتش</button>
+</div>
+
+<!-- أزرار فلترة السنوات -->
+<div class="year-filters" id="yearFilters">
+    <button class="year-btn active" data-year="all">الكل (2020-2026)</button>
+    <button class="year-btn" data-year="2020">📅 2020</button>
+    <button class="year-btn" data-year="2021">📅 2021</button>
+    <button class="year-btn" data-year="2022">📅 2022</button>
+    <button class="year-btn" data-year="2023">📅 2023</button>
+    <button class="year-btn" data-year="2024">📅 2024</button>
+    <button class="year-btn" data-year="2025">📅 2025</button>
+    <button class="year-btn" data-year="2026">📅 2026</button>
+</div>
+
+<div id="products" class="grid"></div>
+</section>
+
+<!-- نافذة سلة المشتريات -->
+<div class="cart-modal" id="cartModal">
+    <div class="cart-content">
+        <h2>سلة المشتريات 🛍️</h2>
+        <div id="cartItemsList"></div>
+        <div class="cart-total" id="cartTotalText">الإجمالي: 0 EGP</div>
+        <a href="#" id="whatsappOrderBtn" class="whatsapp-checkout-btn" target="_blank">
+            <i class="fab fa-whatsapp"></i> إرسال الطلب عبر الواتساب
+        </a>
+        <button class="close-cart-btn" onclick="closeCart()">إغلاق</button>
+    </div>
+</div>
+
+<!-- فورم إضافة منتج للأدمن (بدون صور) -->
+<div id="productForm">
+<h2>Add Sneaker</h2>
+<input type="text" id="name" placeholder="اسم الكوتش">
+<input type="text" id="yearInput" placeholder="السنة (مثلاً: 2026)">
+<input type="number" id="price" placeholder="السعر (EGP)">
+<input type="text" id="desc" placeholder="الوصف والتريند">
+<button id="saveProduct">حفظ المنتج</button>
+</div>
+
+<footer>
+© 2026 Mimo Store (Shoes) - Designed by Ahmed Kanana
+</footer>
+
+<script>
+// قاعدة البيانات الافتراضية كاملة بدون صور
+const defaultProducts = [
+    // 2020
+    {name: "Nike Air Force 1 '07 All-White", year: "2020", description: "الأساس الأبدي للدريب", price: 3500},
+    {name: 'Nike Dunk Low "Panda"', year: "2020", description: "بداية الهوس والتريند العالمي", price: 4200},
+    {name: "Alexander McQueen Oversized Sole", year: "2020", description: "أيقونة الـ Old Money العصرية", price: 5500},
+    {name: "Yeezy Boost 350 V2 (Zebra / Bone)", year: "2020", description: "قمة تريند السنيكرز وقتها", price: 4800},
+    {name: "New Balance 990v5", year: "2020", description: "بداية عودة الـ Dad Shoes الفاخرة", price: 4100},
+    {name: 'Air Jordan 1 Retro High OG "Chicago"', year: "2020", description: "ملك الـ Streetwear", price: 6000},
+    {name: "Reebok Club C 85 Vintage", year: "2020", description: "كلاسيك Old Money بامتياز", price: 2900},
+    {name: "Common Projects Achilles Low", year: "2020", description: "قمة الفخامة الهادئة Minimalist", price: 5000},
+    {name: "Balenciaga Triple S", year: "2020", description: "موضة النعل الضخم المبالغ فيه", price: 6500},
+    {name: 'Nike Air Max 97 "Silver Bullet"', year: "2020", description: "ستايل التسعينات التقني", price: 4000},
+    {name: "Adidas Yeezy Foam Runner", year: "2020", description: "التصميم المستقبلي الجريء", price: 3200},
+    {name: "Converse Chuck 70 High", year: "2020", description: "الكلاسيك اليومي لكل زمان", price: 2500},
+    {name: "Vans Old Skool Black/White", year: "2020", description: "الأساسي غير المتكلّف", price: 2400},
+    {name: 'Nike Air Jordan 4 "Retro White Cement"', year: "2020", description: "أيقونة الفخامة والرياضة", price: 5800},
+    {name: "Puma RS-X", year: "2020", description: "الألوان المتداخلة والنعل العريض", price: 3000},
+    {name: "Adidas Stan Smith Leather", year: "2020", description: "الجلد الأبيض الناعم للـ Old Money", price: 2800},
+    {name: "Nike Killshot 2", year: "2020", description: "ستايل الـ Ivy League الكلاسيكي", price: 2700},
+    {name: "Veja Campo Minimalist", year: "2020", description: "الستايل الأوروبي الهادئ", price: 3600},
+    {name: "Fila Disruptor II", year: "2020", description: "تريند الترانس القوي وقتها", price: 2600},
+    {name: "Asics Gel-Kayano 5 OG", year: "2020", description: "بداية توجه الجري المريح", price: 3400},
+
+    // 2021
+    {name: "New Balance 550 (White/Green)", year: "2021", description: "أقوى تريند Old Money رياضي", price: 3900},
+    {name: 'Nike Dunk Low "University Blue"', year: "2021", description: "ألوان الصيف المفضلة", price: 4100},
+    {name: 'Air Jordan 1 Low "Travis Scott x Fragment"', year: "2021", description: "أعلى قيمة وهيبي في الشارع", price: 7000},
+    {name: 'Nike SB Dunk Low "Lobster" series', year: "2021", description: "هوس المجمعين", price: 6200},
+    {name: "Adidas Foam RNNR / Slide", year: "2021", description: "الراحة الفائقة والستايل الأملس", price: 3300},
+    {name: "Reebok Club C TV x JJJJound", year: "2021", description: "التعاون الأفخم للـ Old Money", price: 4500},
+    {name: "Adidas Forum Low", year: "2021", description: "رجوع كلاسيكيات الثمانينات", price: 3000},
+    {name: 'New Balance 2002R "Protection Pack"', year: "2021", description: "التصميم الممزق العرّاب", price: 4800},
+    {name: 'Nike Air Max 1 x Patta "Waves"', year: "2021", description: "أفضل تصميم تفاعلي", price: 4600},
+    {name: "Gucci Ace Leather Sneaker", year: "2021", description: "فخامة اللوجو الناعم", price: 6800},
+    {name: "Adidas Samba OG", year: "2021", description: "بداية تسلل السامبا للتريند", price: 3200},
+    {name: "New Balance 327", year: "2021", description: "المرموق المريح بنعل النتوءات", price: 3100},
+    {name: "Nike Blazer Mid '77 Vintage", year: "2021", description: "الستايل العالي الكلاسيكي", price: 2900},
+    {name: "Crocs x Salehe Bembury Pollex Clog", year: "2021", description: "التصميم الحلزوني الجريء", price: 3800},
+    {name: "Yeezy 700 V3", year: "2021", description: "الأشكال الهندسية المستقبلية", price: 5000},
+    {name: "Maison Margiela Replica GAT", year: "2021", description: "أيقونة الـ Old Money العسكرية القديمة", price: 5400},
+    {name: "Autry Action Shoes Medalist", year: "2021", description: "الستايل الأمريكي الكلاسيكي الرقيق", price: 3700},
+    {name: "Salomon Speedcross 5", year: "2021", description: "بداية دخول ستايل الـ Outdoor", price: 4200},
+    {name: "Hoka One One Clifton 8", year: "2021", description: "المظهر الرياضي الجريء", price: 3900},
+    {name: 'Air Jordan 3 "A Ma Maniére"', year: "2021", description: "أفخم حذاء جويليري وفخامة ملمس", price: 5900},
+
+    // 2022
+    {name: "Adidas Samba OG (Black & White)", year: "2022", description: "الكوتش رقم 1 في العالم بدون منافس", price: 3400},
+    {name: "Salomon XT-6", year: "2022", description: "تريند الشارع والأناقة العملية Gorpcore", price: 4600},
+    {name: "New Balance 9060", year: "2022", description: "التصميم الجريء والمستقبلي مريح جداً", price: 4500},
+    {name: 'Air Jordan 1 High "Lost & Found"', year: "2022", description: "أقوى نداء للنوستالجيا", price: 6300},
+    {name: "Louis Vuitton Trainer Sneaker", year: "2022", description: "قمة الـ Luxury Drip", price: 7500},
+    {name: "Adidas Gazelle Vintage", year: "2022", description: "الجلد السويدي الأنيق بألوانه", price: 3300},
+    {name: "New Balance 1906R", year: "2022", description: "ستايل العدائين التقني Y2K", price: 4700},
+    {name: "Loro Piana Modular Walk", year: "2022", description: "قمة الـ Quiet Luxury والـ Old Money", price: 7200},
+    {name: "Rick Owens Darkshadow Owens", year: "2022", description: "الستايل المظلم والـ Oversized", price: 6800},
+    {name: 'Nike Dunk High "Panda"', year: "2022", description: "النسخة العالية الأكثر مبيعاً", price: 4300},
+    {name: "Adidas Adifom Q", year: "2022", description: "التنافس مع الأحذية الهيكلية", price: 3500},
+    {name: "Asics Gel-1130", year: "2022", description: "الراحة المطلقة للشارع", price: 3800},
+    {name: "Balenciaga Defender / Bouncer", year: "2022", description: "النعل المصمم كإطار السيارات", price: 7000},
+    {name: "Bape Sta Low", year: "2022", description: "الاستمرارية في عالم الهيب هوب", price: 4900},
+    {name: "On Cloud 5", year: "2022", description: "الستايل السويسري المريح والأنيق", price: 4100},
+    {name: "Dr. Martens 1461 Low", year: "2022", description: "لإطلالات الشتاء الجلدية الفاخرة", price: 4400},
+    {name: "Clarks Wallabee", year: "2022", description: "التريند الـ Preppy / Old Money الدافي", price: 4200},
+    {name: "Nike Tom Sachs General Purpose Shoe", year: "2022", description: "البساطة العملية المطلقة", price: 3900},
+    {name: "New Balance 990v6", year: "2022", description: "أناقة الـ Grey Day الفاخرة", price: 4800},
+    {name: "Reebok Classic Leather White", year: "2022", description: "البساطة التي لا تنتهي", price: 2600},
+
+    // 2023
+    {name: "Adidas Campus 00s", year: "2023", description: "الكوتش الضخم بالرباط العريض الأعلى مبيعاً", price: 3600},
+    {name: "Onitsuka Tiger Mexico 66 (Yellow/Black)", year: "2023", description: "الستايل الرفيع والأنيق جداً", price: 3800},
+    {name: "Asics Gel-Kayano 14", year: "2023", description: "ملك ستايل الـ Silver / Metallic", price: 4700},
+    {name: "Adidas Spezial (Handball)", year: "2023", description: "المنافس الأول للسامبا بألوان سويدي ممتازة", price: 3500},
+    {name: "Nike P-6000", year: "2023", description: "الكوتش المريح للـ Street Drip اليومي", price: 3900},
+    {name: "MSCHF Big Red Boot", year: "2023", description: "أغرب تريند انتشر على التيك توك", price: 5500},
+    {name: "Puma Palermo", year: "2023", description: "أناقة التراس الكلاسيكية", price: 3200},
+    {name: 'New Balance 550 "Triple White"', year: "2023", description: "النسخة النظيفة جداً", price: 4000},
+    {name: "Nike Zoom Vomero 5", year: "2023", description: "أحد أكثر كوتشينات الموضة راحة", price: 4600},
+    {name: "Axel Arigato Marathon Runner", year: "2023", description: "الدمج بين الفخامة والـ Y2K", price: 5200},
+    {name: "Adidas Gazelle Bold (Platform)", year: "2023", description: "تريند النعل المرتفع للبنات والشباب", price: 3700},
+    {name: "Santoni Leather Clean Low-Top", year: "2023", description: "فخامة الجلد الإيطالي Old Money", price: 6100},
+    {name: 'Nike SB Dunk Low "Jarritos"', year: "2023", description: "أفضل كوتش تعاوني للسنة", price: 5800},
+    {name: "Salomon ACS Pro Advanced", year: "2023", description: "الستايل التقني الحديث", price: 4900},
+    {name: "Birkenstock Boston Clog", year: "2023", description: "الأناقة المريحة لملابس الصوف والواسع", price: 4100},
+    {name: 'Air Jordan 4 "Pine Green" SB', year: "2023", description: "أجمل وأريح الأردان 4", price: 6400},
+    {name: "Miu Miu x New Balance 574", year: "2023", description: "الفخامة الممزقة المنسقة", price: 6600},
+    {name: "Adidas Supermodified", year: "2023", description: "ستايل السكيت التوزيع الضخم", price: 3800},
+    {name: "Kith x Clarks x Adidas Samba", year: "2023", description: "ثلاثية الفخامة في حذاء واحد", price: 6200},
+    {name: "Nocta x Nike Glide", year: "2023", description: "ستايل كرة السلة المستقبلي", price: 5000},
+
+    // 2024
+    {name: "Puma Speedcat OG", year: "2024", description: "أقوى تريند كوتش رياضة السيارات الرفيع", price: 3500},
+    {name: "Adidas SL 72 OG", year: "2024", description: "الرترو الخفيف الملون", price: 3300},
+    {name: "Miu Miu x New Balance 530 SL", year: "2024", description: "أرق كوتش جلد فخم جداً", price: 6800},
+    {name: "Nike Field General 82", year: "2024", description: "رجوع كلاسيكيات الفوتبول الأمريكية", price: 3800},
+    {name: "Asics GT-2160", year: "2024", description: "الستايل الفضي المعدني للشارع", price: 4400},
+    {name: "Bode x Nike Astro Grabber", year: "2024", description: "أفخم كوتش جلد رترو كلاسيك", price: 5900},
+    {name: "Adidas Samba XL / Decon", year: "2024", description: "النسخة المرنة والخفيفة من السامبا", price: 3600},
+    {name: "New Balance 1000", year: "2024", description: "إعادة إحياء طراز التسعينات التكنولوجي", price: 4700},
+    {name: "Onitsuka Tiger Tokuten", year: "2024", description: "البديل الأنيق والراقي", price: 3900},
+    {name: "Balenciaga Cargo Sneaker", year: "2024", description: "حجم ضخم جداً واستثنائي", price: 7400},
+    {name: "Rhude Recess Hi", year: "2024", description: "فخامة الـ Streetwear الـ Vintage", price: 6100},
+    {name: "Oakley Factory Team Flesh", year: "2024", description: "التصميم العضوي الجريء", price: 4800},
+    {name: "Clarks Torhill Hi", year: "2024", description: "دمج الـ Wallabee مع النعل القوي", price: 4300},
+    {name: "Nike Clogposite", year: "2024", description: "ستايل الفوم القديم بشكل ممتد", price: 4000},
+    {name: "Asics x Cecillie Bahnsen Gel-Terrain", year: "2024", description: "اللمسات الأنيقة اللطيفة", price: 5100},
+    {name: "Adidas Taekwondo", year: "2024", description: "حذاء الفنون القتالية الرفيع بستايل بوهيمي", price: 3400},
+    {name: "Nike Air Peg 2K5", year: "2024", description: "كوتش الجري الكلاسيكي اليومي", price: 4100},
+    {name: "Brioni Leather Sneaker", year: "2024", description: "قمة الـ Quiet Luxury للبدل والستايل الراقي", price: 7600},
+    {name: "Puma Easy Rider", year: "2024", description: "ستايل الجري في السبعينات", price: 3100},
+    {name: "New Balance 860v2", year: "2024", description: "تصميم الشبكة والألوان المعدنية", price: 4500},
+
+    // 2025
+    {name: "Adidas Country OG (Suede Edition)", year: "2025", description: "السويدي الكامل باللون الزيتي والبني", price: 3700},
+    {name: "Nike Shox R4 / TL", year: "2025", description: "عودة تريند الزمبرك والـ Y2K القوي", price: 5000},
+    {name: "Puma Mostro", year: "2025", description: "الكوتش الأغرق في المستقبلية والأشواك", price: 4600},
+    {name: "New Balance 475", year: "2025", description: "الكلاسيك الهادئ بألوان النود والبيج", price: 4200},
+    {name: "Salomon Speedcross 3 Mindful", year: "2025", description: "استدامة وألوان مطفية رائعة", price: 4800},
+    {name: "Asics Gel-NYC", year: "2025", description: "الدمج بين خامات الجلد والسويدي والشبك", price: 4900},
+    {name: "Adidas Superstar XLG", year: "2025", description: "الخطوط العريضة والمظهر الضخم", price: 3800},
+    {name: "Nike Mindbody / ISPA Series", year: "2025", description: "الراحة الفائقة والأنسجة المحبوكة", price: 5300},
+    {name: "Tod's Tabs Sneaker", year: "2025", description: "جلد فخم وبساطة Old Money إيطالية", price: 6900},
+    {name: 'Air Jordan 1 Low OG "Year of the Snake"', year: "2025", description: "تفاصيل الجلود الفاخرة", price: 6000},
+    {name: "Converse Run Star Trainer", year: "2025", description: "تصميم منخفض بنعل نتوءات عصرية", price: 3500},
+    {name: "New Balance 993 Made in USA", year: "2025", description: "قمة الجودة واللون الرمادي", price: 5800},
+    {name: "Oakley Chop Saw", year: "2025", description: "تصميم النعل الحاد والتضاريس", price: 5100},
+    {name: 'Nike Air Max Plus (TN) Drift', year: "2025", description: "التفاصيل البلاستيكية المستقبلية", price: 4700},
+    {name: "Clarks Craftmaster Low", year: "2025", description: "المزيج بين الكوتش والجزمة الكلاسيك", price: 4500},
+    {name: "Puma Inhale", year: "2025", description: "أناقة خطوط النار العصرية", price: 3600},
+    {name: "Maison Margiela Tabi Sneaker", year: "2025", description: "ستايل الأصبع المنفصل للـ High Fashion", price: 7800},
+    {name: "Reebok Premier Road Plus VI", year: "2025", description: "طبقات الألوان المتقاطعة", price: 4000},
+    {name: "Adidas Megaride / Bounce Retro", year: "2025", description: "عودة تكنولوجيا امتصاص الصدمات", price: 4400},
+    {name: "Vans Knu Skool", year: "2025", description: "المنتفخ العريض بألوان داكنة", price: 3200},
+
+    // 2026
+    {name: "Adidas Japan / Tokyo Low", year: "2026", description: "الكوتش الرفيع جداً من الجلد الناعم - قمة التريند", price: 3900},
+    {name: "Nike Killshot OG Leather", year: "2026", description: "الستايل الأيقوني للـ Old Money العصري", price: 3600},
+    {name: "Puma Speedcat Metallic / Ballet", year: "2026", description: "تريند الحذاء الخفيف الشبيه بحذاء الرقص", price: 3700},
+    {name: "New Balance 2040 Concept", year: "2026", description: "المظهر الفخم المصنوع بأعلى جودة جلود", price: 6200},
+    {name: "Asics Gel-Terrain Slip-On", year: "2026", description: "سهولة اللبس والستايل الرياضي النظيف", price: 4800},
+    {name: "Adidas Gazelle Deconstructed", year: "2026", description: "بدون حشوات داخلية - خفيف ونظيف", price: 3800},
+    {name: 'Nike Zoom Field Jaxx (Travis Scott)', year: "2026", description: "الدمج بين أحذية التنس والـ Turf", price: 6500},
+    {name: "Salomon Snowclog Low", year: "2026", description: "السهولة والراحة مع التصميم الـ Minimalist", price: 4500},
+    {name: "Brunello Cucinelli Suede Runner", year: "2026", description: "قمة الـ Old Money بجلود السويدي الفاخرة", price: 8000},
+    {name: "Puma Palermo Special (Gum Sole)", year: "2026", description: "ألوان الخريف الهادئة", price: 3400},
+    {name: "Adidas Superstar Millencon", year: "2026", description: "تحديث النعل المموج", price: 4100},
+    {name: 'New Balance 1906A (Dismantled)', year: "2026", description: "الأجزاء المعلقة والستايل الـ Avant-Garde", price: 5400},
+    {name: "Nike Air Max Dn", year: "2026", description: "تكنولوجيا فقاعات الهواء التفاعلية الجديدة", price: 5200},
+    {name: "On Running Cloudtilt", year: "2026", description: "الأناقة اليومية مع الحركة الخفيفة", price: 4600},
+    {name: "Autry Reelwind", year: "2026", description: "الستايل السبعيناتي الأنيق للمشاة", price: 4000},
+    {name: "Reebok Club C Extra", year: "2026", description: "الرفع البسيط للنعل الكلاسيكي", price: 3200},
+    {name: "Zegna Triple Stitch Sneaker", year: "2026", description: "أيقونة رجال الأعمال والـ Old Money بدون أربطة", price: 7900},
+    {name: "Vans Mixmaster", year: "2026", description: "الدمج بين الجلد والمطاط العريض", price: 3300},
+    {name: "Asics Skyhand OG", year: "2026", description: "كلاسيكيات ملاعب اليد القديمة بجلد سويدي", price: 3800},
+    {name: "Nike LD-1000", year: "2026", description: "الستايل النحيف بنعل الـ Waffle القديم", price: 3900}
+];
+
+// مفتاح تخزين جديد (v5)
+let products = JSON.parse(localStorage.getItem("mimo_shoes_v5")) || defaultProducts;
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let admin = false;
+let currentYearFilter = "all";
+
+const productsDiv = document.getElementById("products");
+const search = document.getElementById("search");
+const addBtn = document.getElementById("addBtn");
+const form = document.getElementById("productForm");
+const cartModal = document.getElementById("cartModal");
+const cartItemsList = document.getElementById("cartItemsList");
+const cartTotalText = document.getElementById("cartTotalText");
+const whatsappOrderBtn = document.getElementById("whatsappOrderBtn");
+
+const nameInput = document.getElementById("name");
+const yearInput = document.getElementById("yearInput");
+const priceInput = document.getElementById("price");
+const descInput = document.getElementById("desc");
+const saveBtn = document.getElementById("saveProduct");
+
+function saveProducts(){
+    localStorage.setItem("mimo_shoes_v5", JSON.stringify(products));
+}
+
+function saveCart(){
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function render(list = products){
+    productsDiv.innerHTML="";
+    if(list.length===0){
+        productsDiv.innerHTML=`<h2 style="text-align:center;color:gray;grid-column:1/-1;padding:40px;">لا توجد كوتشيات مطابقة للبحث</h2>`;
+        updateCartCount();
+        return;
+    }
+
+    list.forEach((p)=>{
+        let originalIndex = products.findIndex(item => item.name === p.name && item.year === p.year);
+        
+        productsDiv.innerHTML+=`
+        <div class="card">
+            <div>
+                <span class="year-badge">📅 ${p.year}</span>
+                <h3>${p.name}</h3>
+                <p>${p.description || "أحدث تريندات السنيكرز العصرية"}</p>
+            </div>
+            <div>
+                <div class="price">${p.price} EGP</div>
+                <div class="actions">
+                    <button class="cartBtn" onclick="addCart(${originalIndex})">إضافة للسلة 🛒</button>
+                    ${admin ? `<button class="deleteBtn" onclick="deleteProduct(${originalIndex})">حذف</button>` : ""}
+                </div>
+            </div>
+        </div>
+        `;
+    });
+    updateCartCount();
+}
+
+document.querySelectorAll('.year-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        document.querySelectorAll('.year-btn').forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+        currentYearFilter = e.target.dataset.year;
+        applyFilters();
+    });
+});
+
+function applyFilters(){
+    let text = search.value.toLowerCase().trim();
+    
+    let filtered = products.filter(p => {
+        let matchesYear = (currentYearFilter === "all" || p.year === currentYearFilter);
+        let matchesSearch = (p.name.toLowerCase().includes(text) || p.description.toLowerCase().includes(text) || p.year.includes(text));
+        return matchesYear && matchesSearch;
+    });
+
+    render(filtered);
+}
+
+search.onkeyup = function(){
+    let text = search.value.toLowerCase().trim();
+    if(text === "adminahmedmimo"){
+        admin = true;
+        addBtn.style.display = "block";
+        applyFilters();
+        return;
+    }
+    admin = false;
+    addBtn.style.display = "none";
+    applyFilters();
+};
+
+addBtn.onclick = function(){
+    form.style.display = "block";
+};
+
+saveBtn.onclick = function(){
+    let name = nameInput.value.trim();
+    let year = yearInput.value.trim();
+    let price = priceInput.value.trim();
+    let desc = descInput.value.trim();
+
+    if(name === "" || year === "" || price === "" || desc === ""){
+        alert("يرجى إكمال جميع الحقول");
+        return;
+    }
+
+    products.unshift({
+        name: name,
+        year: year,
+        description: desc,
+        price: Number(price)
+    });
+
+    saveProducts();
+    applyFilters();
+    form.style.display = "none";
+
+    nameInput.value = "";
+    yearInput.value = "";
+    priceInput.value = "";
+    descInput.value = "";
+
+    alert("تم إضافة الكوتش بنجاح!");
+};
+
+function addCart(index){
+    cart.push({
+        name: products[index].name,
+        price: products[index].price
+    });
+    saveCart();
+    updateCartCount();
+    alert(products[index].name + " تمت إضافته للسلة 🛒");
+}
+
+function deleteProduct(index){
+    if(!admin){
+        alert("غير مسموح");
+        return;
+    }
+    if(confirm("هل تريد حذف هذا الكوتش؟")){
+        products.splice(index, 1);
+        saveProducts();
+        applyFilters();
+    }
+}
+
+function updateCartCount(){
+    document.getElementById("cartCount").innerHTML = cart.length;
+}
+
+function openCart(){
+    if(cart.length === 0){
+        alert("سلة المشتريات فارغة حالياً");
+        return;
+    }
+    
+    cartItemsList.innerHTML = "";
+    let total = 0;
+    let whatsappMessage = "السلام عليكم، أريد طلب الكوتشيات التالية من Mimo Store (Shoes):\n\n";
+
+    cart.forEach((item, i) => {
+        total += Number(item.price);
+        whatsappMessage += `${i + 1}. ${item.name} - ${item.price} EGP\n`;
+        
+        cartItemsList.innerHTML += `
+            <div class="cart-item">
+                <span><b>${item.name}</b> - ${item.price} EGP</span>
+                <button class="remove-cart-item" onclick="removeFromCart(${i})">حذف</button>
+            </div>
+        `;
+    });
+
+    whatsappMessage += `\n------------------\nالإجمالي الكلي: ${total} EGP`;
+    cartTotalText.innerHTML = `الإجمالي: ${total} EGP`;
+
+    let encodedMessage = encodeURIComponent(whatsappMessage);
+    whatsappOrderBtn.href = `https://wa.me/201022734368?text=${encodedMessage}`;
+
+    cartModal.style.display = "flex";
+}
+
+function removeFromCart(index){
+    cart.splice(index, 1);
+    saveCart();
+    updateCartCount();
+    if(cart.length === 0){
+        closeCart();
+    } else {
+        openCart();
+    }
+}
+
+function closeCart(){
+    cartModal.style.display = "none";
+}
+
+window.onclick = function(e){
+    if(e.target === form){
+        form.style.display = "none";
+    }
+    if(e.target === cartModal){
+        closeCart();
+    }
+}
+
+updateCartCount();
+render();
+</script>
+
+</body>
+</html>
